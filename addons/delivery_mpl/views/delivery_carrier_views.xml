@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_carrier_form_mpl" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.mpl</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='pricing']" position="attributes">
+                <attribute name="invisible">delivery_type not in ('in_house', 'mpl')</attribute>
+            </xpath>
+            <xpath expr="//page[@name='pricing']" position="before">
+                <page string="MPL Configuration" name="mpl_configuration" invisible="delivery_type != 'mpl'">
+                    <group>
+                        <group string="Service">
+                            <field name="mpl_basic_service" required="delivery_type == 'mpl'"/>
+                            <field name="mpl_delivery_mode" required="delivery_type == 'mpl'"/>
+                            <field name="mpl_ems_type" invisible="mpl_basic_service != 'A_13_EMS'"/>
+                            <field name="mpl_produce_content" invisible="mpl_basic_service in ('A_175_UZL', 'A_177_MPC')"/>
+                            <field name="mpl_retention" invisible="mpl_basic_service not in ('A_175_UZL', 'A_177_MPC')"/>
+                            <field name="mpl_fragile" invisible="mpl_basic_service not in ('A_175_UZL', 'A_177_MPC')"/>
+                            <field name="mpl_time_guarantee" invisible="mpl_basic_service != 'A_175_UZL'"/>
+                        </group>
+                        <group string="MPL API">
+                            <field name="mpl_api_key" password="True"/>
+                            <field name="mpl_api_secret" password="True"/>
+                            <field name="mpl_accounting_code"/>
+                            <field name="mpl_agreement_code"/>
+                            <field name="mpl_label_type"/>
+                            <field name="mpl_label_format"/>
+                        </group>
+                        <group string="List Prices">
+                            <field name="mpl_price_zone"/>
+                            <div colspan="2">
+                                <button name="action_mpl_load_list_prices" type="object" string="Load MPL List Prices"
+                                        class="btn-secondary" icon="fa-download"
+                                        confirm="This replaces the pricing rules and the countries of this delivery method. Continue?"/>
+                            </div>
+                        </group>
+                        <group string="Dispatch List">
+                            <field name="mpl_open_picking_count" string="Parcels to Close"/>
+                            <div colspan="2">
+                                <button name="action_mpl_close_dispatch" type="object" string="Close Dispatch List"
+                                        class="btn-secondary" icon="fa-check"
+                                        invisible="not mpl_open_picking_count"/>
+                            </div>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        The MPL API needs a postal contract with Magyar Posta. Without a contract, compute the
+                        rates from the MPL list prices and export the deliveries to the MPL web address label filler
+                        with the "MPL Import File" action of the deliveries.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

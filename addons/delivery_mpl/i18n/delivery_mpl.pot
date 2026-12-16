@@ -1,0 +1,899 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* delivery_mpl
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.2a1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 15:53+0000\n"
+"PO-Revision-Date: 2026-12-18 15:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: delivery_mpl
+#: model:ir.module.module,description:base.module_delivery_mpl
+msgid ""
+"\n"
+"MPL (Magyar Posta) shipping connector\n"
+"=====================================\n"
+"\n"
+"* Compute shipping rates from the MPL list prices loaded into the pricing rules,\n"
+"  with the bulky and fragile surcharges and the weight limits of the services.\n"
+"* Send domestic and international parcels to the MPL API, print their labels,\n"
+"  track and cancel them, and close the daily dispatch list.\n"
+"* Keep the list of the post offices, PostaPonts and parcel terminals of Magyar Posta\n"
+"  up to date from its public Partner Extra data service, to choose the pickup point\n"
+"  of the deliveries.\n"
+"* Export the selected deliveries in the import format of the MPL web address\n"
+"  label filler, for senders without an MPL API contract.\n"
+"\n"
+"Using the MPL API needs a postal contract with Magyar Posta.\n"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "%(service)s only delivers abroad."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "%(service)s only delivers in Hungary."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"%(service)s takes at most %(count)s parcel(s) per shipment, the delivery "
+"%(picking)s has %(packages)s."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_retention__0
+msgid "0 working days"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_retention__10
+msgid "10 working days"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__t_10x10
+msgid "10x10 cm (thermal)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__n_10x10ina4
+msgid "10x10 cm on A4"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_retention__5
+msgid "5 working days"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a4
+msgid "A4"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a5
+msgid "A5"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a5ina4
+msgid "A5 on A4"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a5e
+msgid "A5E"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a6
+msgid "A6"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_type__a6ina4
+msgid "A6 on A4"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__active
+msgid "Active"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_agreement_code
+msgid ""
+"Agreement code (megállapodáskód) of the MPL contract. Leave it empty without"
+" a contract."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/wizard/mpl_import_file.py:0
+msgid "An MPL import file holds at most %s lines."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.constraint,message:delivery_mpl.constraint_mpl_pickup_point_mpl_id_uniq
+msgid "An MPL pickup point with this ID already exists."
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_price_zone__at_de_nl
+msgid "Austria, Germany, Netherlands"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "Bulky parcels cannot be delivered to a PostaPont or a parcel terminal."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__mpl_import_file__file_format__csv
+msgid "CSV"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_import_file_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_price_zone__cn_us_hk
+msgid "China, USA, Hong Kong"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__city
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_search
+msgid "City"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.actions.act_window,help:delivery_mpl.action_mpl_pickup_point
+msgid ""
+"Click \"Update from MPL\" to download the post offices, PostaPonts and "
+"parcel terminals of Magyar Posta."
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "Close Dispatch List"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__32
+msgid "Commercial Sample"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.module.module,summary:base.module_delivery_mpl
+msgid ""
+"Compute MPL shipping rates, ship parcels with Magyar Posta and export MPL "
+"import files"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_produce_content
+msgid ""
+"Content type of the customs declaration of the parcels sent outside the "
+"European Union."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid "Could not connect to the MPL API. Please try again later."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_pickup_point.py:0
+msgid "Could not download the MPL pickup points. Please try again later."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__create_uid
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__create_date
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_accounting_code
+msgid ""
+"Customer code (ügyfélkód) of the MPL contract, sent in each request to the "
+"MPL API."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_time_guarantee
+msgid "Deliver the parcels on the next working day (K_IDO)."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__picking_ids
+msgid "Deliveries"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model,name:delivery_mpl.model_delivery_carrier
+msgid "Delivery Method"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_price_zone
+msgid ""
+"Destination countries whose MPL list prices are loaded into the pricing "
+"rules."
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "Dispatch List"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__display_name
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__display_name
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_ems_type__print
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__91
+msgid "Documents"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_import_file_view_form
+msgid "Download"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_123_eup
+msgid "Europe+ Parcel"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__mpl_import_file__file_format__xlsx
+msgid "Excel (xlsx)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_import_file_view_form
+msgid ""
+"Export the deliveries in the import format of the MPL web address label filler\n"
+"                    (webcik.posta.hu). Domestic and international parcels go in separate files."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__file_data
+msgid "File Data"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__file_format
+msgid "File Format"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__31
+msgid "Gift"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_ems_type__pack
+msgid "Goods"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_fragile
+msgid ""
+"Handle the parcels as fragile goods (K_TOR). It adds 75% to the base price."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_delivery_mode__ha
+msgid "Home Delivery"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_price_zone__hu
+msgid "Hungary"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__id
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__id
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_13_ems
+msgid "International EMS"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "International MPL services are delivered to the address only."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_121_csg
+msgid "International Parcel"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_122_ecs
+msgid "International Priority Parcel"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_price_zone__it_es
+msgid "Italy, Spain"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__stock_picking__mpl_parcel_size__l
+msgid "L (50 x 31 x 35 cm)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__write_uid
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_import_file__write_date
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__latitude
+msgid "Latitude"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "List Prices"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "Load MPL List Prices"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__longitude
+msgid "Longitude"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__stock_picking__mpl_parcel_size__m
+msgid "M (50 x 31 x 16 cm)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__delivery_type__mpl
+msgid "MPL (Magyar Posta)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.module.module,shortdesc:base.module_delivery_mpl
+msgid "MPL (Magyar Posta) Shipping"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_time_guarantee
+msgid "MPL 1 Working Day Guarantee"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "MPL API"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_api_key
+msgid "MPL API Key"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_api_secret
+msgid "MPL API Secret"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_agreement_code
+msgid "MPL Agreement Code"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_175_uzl
+msgid "MPL Business Parcel"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "MPL Configuration"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_accounting_code
+msgid "MPL Customer Code"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_produce_content
+msgid "MPL Customs Content Type"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_delivery_mode
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__mpl_delivery_mode
+msgid "MPL Delivery Mode"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__mpl_dispatch_closed
+msgid "MPL Dispatch List Closed"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_ems_type
+msgid "MPL EMS Content"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_125_har
+msgid "MPL Europe Standard"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_fragile
+msgid "MPL Fragile"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__mpl_id
+msgid "MPL ID"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.actions.act_window,name:delivery_mpl.action_mpl_import_file
+#: model:ir.model,name:delivery_mpl.model_mpl_import_file
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_import_file_view_form
+msgid "MPL Import File"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_label_format
+msgid "MPL Label Format"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_label_type
+msgid "MPL Label Size"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__mpl_parcel_size
+msgid "MPL Parcel Terminal Size"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model,name:delivery_mpl.model_mpl_pickup_point
+#: model:ir.model.fields,field_description:delivery_mpl.field_stock_picking__mpl_pickup_point_id
+msgid "MPL Pickup Point"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.actions.act_window,name:delivery_mpl.action_mpl_pickup_point
+#: model:ir.ui.menu,name:delivery_mpl.menu_mpl_pickup_point
+msgid "MPL Pickup Points"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_basic_service__a_177_mpc
+msgid "MPL Postal Parcel"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"MPL Postal Parcels cannot be delivered to a PostaPont or a parcel terminal."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_price_zone
+msgid "MPL Price Zone"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_retention
+msgid "MPL Retention Time"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_basic_service
+msgid "MPL Service"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid ""
+"MPL could not cancel the shipment %(ref)s:\n"
+"%(errors)s"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid ""
+"MPL could not close the dispatch list:\n"
+"%s"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid ""
+"MPL could not create the shipment:\n"
+"%s"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "MPL dispatch list closed."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "MPL label of the shipment %s"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "MPL price: %s HUF"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "MPL shipment %s cancelled"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/wizard/mpl_import_file.py:0
+msgid ""
+"MPL takes domestic and international parcels in separate import files. "
+"Select only domestic or only international deliveries."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.actions.server,name:delivery_mpl.ir_cron_mpl_update_pickup_points_ir_actions_server
+msgid "MPL: update the pickup points"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__mpl_open_picking_count
+msgid "Mpl Open Picking Count"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__name
+msgid "Name"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_mpl_pickup_point__name
+msgid "Name of the pickup point, as MPL expects it in the shipments."
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.actions.act_window,help:delivery_mpl.action_mpl_pickup_point
+msgid "No MPL pickup point yet"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "No pricing rule of %(carrier)s matches the delivery %(picking)s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"No pricing rule of %s matches the order. Load the MPL list prices or add "
+"your contract prices."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_delivery_carrier__mpl_retention
+msgid "Number of working days MPL keeps the parcel if it cannot be delivered."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__999
+msgid "Other"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_format__pdf
+msgid "PDF"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_delivery_mode__cs
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__mpl_pickup_point__point_type__cs
+msgid "Parcel Terminal"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_search
+msgid "Parcel Terminals"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "Parcels to Close"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__mpl_pickup_point__point_type__pm
+msgid "Post Office"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_search
+msgid "Post Offices"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,help:delivery_mpl.field_stock_picking__mpl_pickup_point_id
+msgid ""
+"Post office, PostaPont or parcel terminal where the recipient collects the "
+"parcel."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_delivery_mode__pp
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__mpl_pickup_point__point_type__pp
+msgid "PostaPont"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_search
+msgid "PostaPonts"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_delivery_mode__pm
+msgid "Poste Restante"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_delivery_carrier__delivery_type
+msgid "Provider"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__21
+msgid "Returned Goods"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__stock_picking__mpl_parcel_size__s
+msgid "S (31 x 25 x 7 cm)"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_produce_content__11
+msgid "Sale of Goods"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/wizard/mpl_import_file.py:0
+msgid "Select at least one delivery."
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid "Service"
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+#: code:addons/delivery_mpl/wizard/mpl_import_file.py:0
+msgid "Set the HS code of the product %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid "Set the MPL API key and secret on the delivery method %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid "Set the MPL customer code on the delivery method %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "Set the MPL pickup point of the delivery %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "Set the country of the address of %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "Set the parcel terminal size of the delivery %s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "Set the street, the zip code and the city of %s."
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__street
+msgid "Street"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid ""
+"The MPL API needs a postal contract with Magyar Posta. Without a contract, compute the\n"
+"                        rates from the MPL list prices and export the deliveries to the MPL web address label filler\n"
+"                        with the \"MPL Import File\" action of the deliveries."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid ""
+"The MPL API rejected the API key and secret of the delivery method "
+"%(carrier)s (HTTP %(status)s)."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_request.py:0
+msgid "The MPL API returned an error (HTTP %s)."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_pickup_point.py:0
+msgid "The MPL pickup points are up to date."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"The dispatch list of the delivery %s is closed: MPL cannot cancel it "
+"anymore."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/mpl_pickup_point.py:0
+msgid "The list of MPL pickup points is empty."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"The parcel weighs %(weight)s kg, over the %(max)s kg limit of %(carrier)s."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid ""
+"There are no MPL list prices for this service, delivery mode and price zone."
+" Enter the prices of your contract in the pricing rules."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/models/delivery_carrier.py:0
+msgid "There is no MPL shipment to close."
+msgstr ""
+
+#. module: delivery_mpl
+#. odoo-python
+#: code:addons/delivery_mpl/wizard/mpl_import_file.py:0
+msgid "These deliveries are not shipped with an MPL delivery method: %s"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.view_delivery_carrier_form_mpl
+msgid ""
+"This replaces the pricing rules and the countries of this delivery method. "
+"Continue?"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model,name:delivery_mpl.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__point_type
+msgid "Type"
+msgstr ""
+
+#. module: delivery_mpl
+#: model_terms:ir.ui.view,arch_db:delivery_mpl.mpl_pickup_point_view_list
+msgid "Update from MPL"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields.selection,name:delivery_mpl.selection__delivery_carrier__mpl_label_format__zpl
+msgid "ZPL"
+msgstr ""
+
+#. module: delivery_mpl
+#: model:ir.model.fields,field_description:delivery_mpl.field_mpl_pickup_point__zip
+msgid "Zip"
+msgstr ""

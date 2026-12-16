@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mpl_import_file_view_form" model="ir.ui.view">
+        <field name="name">mpl.import.file.form</field>
+        <field name="model">mpl.import.file</field>
+        <field name="arch" type="xml">
+            <form string="MPL Import File">
+                <p>
+                    Export the deliveries in the import format of the MPL web address label filler
+                    (webcik.posta.hu). Domestic and international parcels go in separate files.
+                </p>
+                <group>
+                    <field name="picking_ids" widget="many2many_tags"/>
+                    <field name="file_format" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Download" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

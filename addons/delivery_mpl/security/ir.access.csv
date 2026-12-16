@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mpl_import_file_stock_user,mpl.import.file stock_user,mpl.import.file,stock.group_stock_user,cru,
+access_mpl_pickup_point_stock_user,mpl.pickup.point stock_user,mpl.pickup.point,stock.group_stock_user,r,
+access_mpl_pickup_point_sale_user,mpl.pickup.point sale_user,mpl.pickup.point,sales_team.group_sale_salesman,r,
+access_mpl_pickup_point_stock_manager,mpl.pickup.point stock_manager,mpl.pickup.point,stock.group_stock_manager,crud,

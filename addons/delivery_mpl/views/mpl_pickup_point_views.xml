@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mpl_pickup_point_view_list" model="ir.ui.view">
+        <field name="name">mpl.pickup.point.list</field>
+        <field name="model">mpl.pickup.point</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <header>
+                    <button name="action_update_pickup_points" type="object" string="Update from MPL" display="always"
+                            groups="stock.group_stock_manager"/>
+                </header>
+                <field name="name"/>
+                <field name="point_type"/>
+                <field name="zip"/>
+                <field name="city"/>
+                <field name="street"/>
+                <field name="mpl_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mpl_pickup_point_view_search" model="ir.ui.view">
+        <field name="name">mpl.pickup.point.search</field>
+        <field name="model">mpl.pickup.point</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('zip', '=like', self + '%'), ('city', 'ilike', self), ('street', 'ilike', self)]"/>
+                <filter name="post_office" string="Post Offices" domain="[('point_type', '=', 'PM')]"/>
+                <filter name="postapont" string="PostaPonts" domain="[('point_type', '=', 'PP')]"/>
+                <filter name="parcel_terminal" string="Parcel Terminals" domain="[('point_type', '=', 'CS')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_city" string="City" context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mpl_pickup_point" model="ir.actions.act_window">
+        <field name="name">MPL Pickup Points</field>
+        <field name="res_model">mpl.pickup.point</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No MPL pickup point yet</p>
+            <p>Click "Update from MPL" to download the post offices, PostaPonts and parcel terminals of Magyar Posta.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mpl_pickup_point" action="action_mpl_pickup_point" parent="stock.menu_delivery" sequence="20"/>
+</odoo>

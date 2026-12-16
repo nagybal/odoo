@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_mpl" model="ir.ui.view">
+        <field name="name">stock.picking.form.mpl</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='tracking']" position="after">
+                <field name="mpl_delivery_mode" invisible="1"/> <!-- drives invisible of the MPL pickup point and parcel size -->
+                <field name="mpl_pickup_point_id"
+                       invisible="delivery_type != 'mpl' or mpl_delivery_mode not in ('PM', 'PP', 'CS')"
+                       readonly="carrier_tracking_ref"
+                       options="{'no_create': True}"/>
+                <field name="mpl_parcel_size"
+                       invisible="delivery_type != 'mpl' or mpl_delivery_mode != 'CS'"
+                       readonly="carrier_tracking_ref"/>
+                <field name="mpl_dispatch_closed" invisible="delivery_type != 'mpl' or not carrier_tracking_ref"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mpl_import_file" model="ir.actions.act_window">
+        <field name="name">MPL Import File</field>
+        <field name="res_model">mpl.import.file</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+</odoo>
